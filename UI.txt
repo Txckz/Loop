@@ -16493,6 +16493,49 @@ end
 
 -- ============ DRAG ============
 
+-- ============ DRAG ============
+
+local function tryStartDrag(input)
+    if isLocked then
+        startHoldUnlock()
+        return
+    end
+
+    dragging = true
+    wasDragged = false
+
+    dragStartMouse = UserInputService:GetMouseLocation()
+    dragStartPos = button.Position
+end
+
+button.InputBegan:Connect(function(input)
+    if input.UserInputType ~= Enum.UserInputType.MouseButton1
+        and input.UserInputType ~= Enum.UserInputType.Touch then
+        return
+    end
+
+    if notificationOpen then return end
+
+    tryStartDrag(input)
+end)
+
+RunService.RenderStepped:Connect(function()
+    if not dragging then return end
+
+    local mp = UserInputService:GetMouseLocation()
+    local delta = mp - dragStartMouse
+
+    if math.abs(delta.X) > 2 or math.abs(delta.Y) > 2 then
+        wasDragged = true
+    end
+
+    button.Position = UDim2.new(
+        dragStartPos.X.Scale,
+        dragStartPos.X.Offset + delta.X,
+        dragStartPos.Y.Scale,
+        dragStartPos.Y.Offset + delta.Y
+    )
+end)
 
 UserInputService.InputEnded:Connect(function(input)
     if input.UserInputType ~= Enum.UserInputType.MouseButton1
@@ -16501,7 +16544,7 @@ UserInputService.InputEnded:Connect(function(input)
     end
 
     if wasHoldingLock then
-        local shouldToggle = isLocked
+        local stillLocked = isLocked
 
         wasHoldingLock = false
         holdStartTime = nil
@@ -16509,7 +16552,7 @@ UserInputService.InputEnded:Connect(function(input)
         unlockTaskId = unlockTaskId + 1
         stopProgressAnimation()
 
-        if shouldToggle and not notificationOpen then
+        if stillLocked and not notificationOpen then
             toggleState()
         end
 
