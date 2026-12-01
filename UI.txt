@@ -15849,17 +15849,17 @@ end
 -- ============ LAYOUT ============
 
 local SIZE = 45
-local SIZE_HOVER = 50
+local SIZE_HOVER = 45
 local DEFAULT_POS = UDim2.new(0, 20, 0.5, -SIZE / 2)
 
 local START_POS = (config.x and config.y)
     and UDim2.fromOffset(config.x, config.y)
     or DEFAULT_POS
 
-local HOLD_DURATION = 1.6
-local BAR_THICKNESS = 1.5
+local HOLD_DURATION = 1.5
+local BAR_THICKNESS = 1.2
 
-local PURPLE = Color3.fromRGB(160, 80, 255)
+local BLUE = Color3.fromRGB(15, 82, 186)
 local WHITE = Color3.fromRGB(255, 255, 255)
 local SAPPHIRE = Color3.fromRGB(15, 82, 186)
 
